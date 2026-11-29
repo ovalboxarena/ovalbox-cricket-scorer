@@ -3,6 +3,15 @@
 <body class="admin-page">
 <header class="topbar"><div class="brand"><span class="brand-mark">OB</span><div><b>OVALBOX</b><small>CRICKET SCORER</small></div></div><div class="connection"><i id="connectionDot"></i><span id="connectionText">Connecting…</span></div></header>
 <main class="admin-wrap">
+<section class="panel login-panel" id="loginPanel" hidden>
+  <div class="section-head"><div><small class="eyebrow">SCORER ACCESS</small><h1>Sign in</h1></div><span class="pill">SECURE LOGIN</span></div>
+  <form id="loginForm" class="login-form">
+    <label>Email address<input id="loginEmail" type="email" autocomplete="username" inputmode="email" required placeholder="scorer@example.com"></label>
+    <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your scorer password"></label>
+    <p id="loginError" class="login-error" role="alert"></p>
+    <button class="primary wide" id="loginButton" type="submit">SIGN IN</button>
+  </form>
+</section>
 <section class="panel setup-panel" id="setupPanel"><div class="section-head"><div><small class="eyebrow">MATCH CENTRE</small><h1>Match setup</h1></div><span class="pill">NEW MATCH</span></div>
 <div class="setup-grid">
 <label>Team 1 name<input id="team1Name" value="TEAM 1"></label><label>Team 2 name<input id="team2Name" value="TEAM 2"></label>
