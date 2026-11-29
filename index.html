@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ovalbox Cricket Scorer</title><link rel="stylesheet" href="styles.css"></head>
+<body class="admin-page">
+<header class="topbar"><div class="brand"><span class="brand-mark">OB</span><div><b>OVALBOX</b><small>CRICKET SCORER</small></div></div><div class="connection"><i id="connectionDot"></i><span id="connectionText">Connecting…</span></div></header>
+<main class="admin-wrap">
+<section class="panel setup-panel" id="setupPanel"><div class="section-head"><div><small class="eyebrow">MATCH CENTRE</small><h1>Match setup</h1></div><span class="pill">NEW MATCH</span></div>
+<div class="setup-grid">
+<label>Team 1 name<input id="team1Name" value="TEAM 1"></label><label>Team 2 name<input id="team2Name" value="TEAM 2"></label>
+<label>Team 1 logo<input id="team1Logo" type="file" accept="image/*"></label><label>Team 2 logo<input id="team2Logo" type="file" accept="image/*"></label>
+<label>Overs per innings<input id="oversLimit" type="number" min="1" max="50" value="20"></label><label>Batting first<select id="batFirst"><option value="1">Team 1</option><option value="2">Team 2</option></select></label></div>
+<button class="primary wide" id="startMatch">START MATCH</button></section>
+<section class="panel live-panel" id="livePanel" hidden>
+<div class="section-head"><div><small class="eyebrow">LIVE MATCH CONTROL</small><h1 id="inningsTitle">1ST INNINGS</h1></div><span class="pill live-pill">● LIVE</span></div>
+<div class="score-strip"><div><small id="battingTeamLabel">TEAM 1</small><strong id="adminScore">0/0</strong><span id="adminOvers">0.0 / 20 overs</span></div><div class="target-box"><small>TARGET</small><strong id="adminTarget">—</strong></div></div>
+<div class="scoring-layout"><div class="score-actions"><h2>ADD RUNS</h2><div class="run-grid" id="runButtons"></div><div class="extras-grid"><button class="extra" data-extra="wide">WIDE</button><button class="extra" data-extra="noball">NO BALL</button></div><div class="quick-actions"><button class="danger" id="wicketBtn">＋ WICKET</button><button class="secondary" id="undoBtn">↶ UNDO</button></div></div>
+<div class="match-actions"><h2>MATCH MANAGEMENT</h2><div class="last-list" id="adminLastBalls"></div><div class="action-stack"><button class="secondary" id="allOutBtn">ALL OUT</button><button class="secondary" id="endInningsBtn">END INNINGS</button><button class="primary" id="nextInningsBtn" hidden>START 2ND INNINGS</button><button class="danger" id="resetBtn">RESET MATCH</button></div></div></div>
+<div class="hint">Wide and No Ball add 1 penalty run. You can add additional runs after selecting the extra. Extras do not count as legal deliveries.</div>
+</section>
+</main>
+<div class="modal-backdrop" id="extraModal" hidden><div class="modal"><h2 id="extraTitle">WIDE</h2><p>Additional runs completed (excluding the 1-run penalty)</p><div class="run-grid" id="extraRunButtons"></div><button class="secondary wide" id="cancelExtra">CANCEL</button></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="admin.js"></script></body></html>
