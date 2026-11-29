@@ -1,10 +1,8 @@
-OVALBOX CRICKET SCOREBOARD — DISPLAY DESIGN UPDATE
+OVALBOX LED DISPLAY - LARGE SCORE UPDATE
 
-Replace ONLY display.html, display.js and styles.css in the root of your GitHub repository.
-The HTML and JavaScript are unchanged from the files you supplied. Only CSS is redesigned.
+Replace display.html, display.js, and styles.css in your GitHub repository.
+Do not replace admin.js, index.html, firebase.js, or firebase-config.js.
+Commit the changes to main and wait for the Cloudflare Worker deployment to finish.
+Then hard-refresh the LED display page.
 
-The score panel now uses three balanced columns: Score/Wickets, Overs and Target.
-The oversized score is reduced, the target is highlighted yellow, and spacing for the last 12 balls and team footer is refined.
-
-Do not replace admin.js, firebase.js, firebase-config.js or index.html.
-Commit to main and wait for the Cloudflare deployment to complete.
+The update increases the visual size of score/wickets, overs, and target and lays them out in three balanced columns. The target remains yellow. Mobile display styles are retained and adjusted.
