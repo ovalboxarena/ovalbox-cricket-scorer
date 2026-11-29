@@ -7,7 +7,11 @@ function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");
 function oversText(b){return `${Math.floor(b/6)}.${b%6}`}
 function currentTeam(){return state.teams[state.batting]}
 function snapshot(){undoStack.push(JSON.stringify(state));if(undoStack.length>30)undoStack.shift()}
-async function save(){await set(matchRef,state);render()}
+async function save(){
+  state.updatedAt = Math.max(Date.now(), Number(state.updatedAt || 0) + 1);
+  await set(matchRef, state);
+  render();
+}
 function render(){if(!state)return;$("setupPanel").hidden=true;$("livePanel").hidden=false;
  const t=currentTeam();$("inningsTitle").textContent=state.innings===1?"1ST INNINGS":state.innings===2?"2ND INNINGS":"MATCH COMPLETE";
  $("battingTeamLabel").textContent=t.name;$("adminScore").textContent=`${t.runs}/${t.wickets}`;$("adminOvers").textContent=`${oversText(t.balls)} / ${state.oversLimit} overs`;
