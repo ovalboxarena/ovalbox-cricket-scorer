@@ -1,8 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ovalbox Live Cricket Scoreboard</title><link rel="stylesheet" href="styles.css"></head><body class="display-page"><main class="scoreboard" id="scoreboard">
 <header class="display-brand"><img src="ovalbox-logo.png" alt="Ovalbox logo"></header>
 <div class="display-title" id="displayInnings">BATTING TEAM</div>
+<div class="target-banner" id="targetBanner" hidden><span>TARGET</span> <b id="displayTarget">—</b> <span id="requiredText"></span></div>
 <section class="hero-score"><div class="live-tag">LIVE SCORE</div><div class="hero-main"><div class="main-runs"><strong id="displayScore">0</strong><b>/ <span id="displayWickets">0</span></b></div><div class="overs-block"><strong id="displayOvers">0.0</strong><span>OVERS</span><small id="displayOversLimit">OF 20</small></div></div></section>
 <section class="balls-section"><div class="subheading"><span></span><b>LAST 12 BALLS</b><span></span></div><div class="balls" id="displayBalls"></div></section>
 <footer class="teams-bar"><div class="team-side"><img id="displayLogo1" alt=""><b id="displayTeam1">TEAM 1</b></div><div class="versus">VS</div><div class="team-side right"><b id="displayTeam2">TEAM 2</b><img id="displayLogo2" alt=""></div></footer>
-<div class="target-banner" id="targetBanner" hidden> TARGET <b id="displayTarget">—</b> <span id="requiredText"></span></div>
+<section class="result-overlay" id="resultOverlay" hidden><div class="result-kicker">FULL TIME</div><div class="result-heading" id="resultHeading">MATCH RESULT</div><div class="result-team" id="resultTeam">WINNER</div><div class="result-margin" id="resultMargin"></div><div class="result-footer">OVALBOX CRICKET SCORER</div></section>
 <div class="status-line" id="displayStatus">WAITING FOR MATCH</div></main><script type="module" src="display.js"></script></body></html>
