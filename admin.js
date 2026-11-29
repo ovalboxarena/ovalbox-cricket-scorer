@@ -21,8 +21,39 @@ function render(){if(!state)return;$("setupPanel").hidden=true;$("livePanel").hi
  $("allOutBtn").disabled=state.inningsEnded||state.innings===3;
  $("nextInningsBtn").textContent="START 2ND INNINGS";
 }
-function addDelivery(runs,label,legal=true,kind="run",wicket=false){if(!state||state.inningsEnded)return;snapshot();const t=currentTeam();t.runs+=runs;if(wicket)t.wickets=Math.min(10,t.wickets+1);if(legal)t.balls++;state.deliveries.push({runs,label,legal,kind});if(state.innings===2 && t.runs>=state.target){state.inningsEnded=true;state.status="complete";toast("TARGET ACHIEVED — MATCH COMPLETE")}
-else if(t.wickets>=10||t.balls>=state.oversLimit*6){state.inningsEnded=true;if(state.innings===2)state.status="complete";toast(t.wickets>=10?"ALL OUT — innings ended":"OVERS COMPLETED — innings ended")}save()}
+
+function addDelivery(runs,label,legal=true,kind="run",wicket=false){
+  if(!state||state.inningsEnded)return;
+
+  // Fix: initialise delivery history if missing
+  if(!Array.isArray(state.deliveries)){
+    state.deliveries=[];
+  }
+
+  snapshot();
+
+  const t=currentTeam();
+  t.runs+=runs;
+
+  if(wicket)t.wickets=Math.min(10,t.wickets+1);
+  if(legal)t.balls++;
+
+  state.deliveries.push({runs,label,legal,kind});
+
+  if(state.innings===2 && t.runs>=state.target){
+    state.inningsEnded=true;
+    state.status="complete";
+    toast("TARGET ACHIEVED — MATCH COMPLETE");
+  }
+  else if(t.wickets>=10||t.balls>=state.oversLimit*6){
+    state.inningsEnded=true;
+    if(state.innings===2)state.status="complete";
+    toast(t.wickets>=10?"ALL OUT — innings ended":"OVERS COMPLETED — innings ended");
+  }
+
+  save();
+}
+
 function createRunButtons(){$("runButtons").innerHTML=RUNS.map(n=>`<button class="run-btn" data-runs="${n}">${n}</button>`).join("");$("extraRunButtons").innerHTML=RUNS.map(n=>`<button class="run-btn" data-extra-runs="${n}">${n}</button>`).join("");}
 $("runButtons").addEventListener("click",e=>{const b=e.target.closest("[data-runs]");if(b)addDelivery(+b.dataset.runs,String(b.dataset.runs),true,+b.dataset.runs>=4?"boundary":"run")});
 $("extraRunButtons").addEventListener("click",e=>{const b=e.target.closest("[data-extra-runs]");if(!b||!pendingExtra)return;const n=+b.dataset.extraRuns;const label=pendingExtra==="wide"?(n?`Wd+${n}`:"Wd"):(n?`Nb+${n}`:"Nb");addDelivery(n+1,label,false,"extra");$("extraModal").hidden=true;pendingExtra=null});
