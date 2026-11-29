@@ -5,15 +5,10 @@
 @media(max-width:700px){.setup-grid,.scoring-layout{grid-template-columns:1fr}.match-actions{border:0;padding:0}.admin-wrap{margin:16px auto}.panel{padding:18px}.run-grid{grid-template-columns:repeat(5,1fr)}}
 
 .login-form{display:grid;gap:16px;max-width:520px}.login-form label{display:flex;flex-direction:column;gap:8px;color:#9eb4c7;font-size:13px}.login-form input{width:100%;padding:15px 14px;border:1px solid #29465d;background:#07111f;color:white;border-radius:9px;font:inherit;font-size:16px}.login-error{color:#ff8290;font-size:13px;min-height:18px;margin:0}.login-button:disabled{opacity:.65;cursor:wait}@media(max-width:700px){.topbar{padding:0 16px;height:68px}.connection{font-size:10px}.admin-wrap{padding:0 12px}.login-panel{margin-top:20px}.login-form input{font-size:16px}}
-/* Second-innings target and match-result presentation */
-.target-banner{position:relative;left:auto;bottom:auto;transform:none;align-self:center;display:flex;align-items:center;justify-content:center;gap:1.1vw;margin:-.3vh 0 2vh;padding:1vh 3vw;border:2px solid #e5ff70;box-shadow:0 0 24px #c8ff0055;font-size:1.8vw;letter-spacing:2px}
-.target-banner[hidden]{display:none!important}
-.target-banner b{font-size:3.2vw;line-height:1}
-.result-overlay{position:absolute;z-index:4;inset:17vh 5vw 15vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid var(--lime);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#164c58 0,#071629 58%,#030914 100%);box-shadow:0 0 55px #00d8f455,inset 0 0 45px #c8ff0022;padding:3vh 4vw}
-.result-overlay[hidden]{display:none!important}
-.result-kicker{color:var(--cyan);font-weight:900;letter-spacing:.55em;font-size:1.7vw;margin-bottom:2vh}
-.result-heading{font:900 4vw 'Barlow Condensed';letter-spacing:.18em;color:#fff}
-.result-team{font:900 8vw 'Barlow Condensed';line-height:1.05;color:var(--lime);text-transform:uppercase;text-shadow:0 0 30px #c8ff0066;margin:2vh 0}
-.result-margin{font:800 2.8vw 'Barlow Condensed';letter-spacing:.15em;color:#fff;border:2px solid var(--cyan);border-radius:12px;padding:1vh 3vw;background:#061c2d}
-.result-footer{position:absolute;bottom:2vh;color:#8daabe;font-size:.9vw;letter-spacing:.4em;font-weight:800}
-@media(max-width:700px){.target-banner{font-size:4vw}.target-banner b{font-size:7vw}.result-kicker{font-size:3vw}.result-heading{font-size:8vw}.result-team{font-size:13vw}.result-margin{font-size:5vw}.result-footer{font-size:2vw}}
+
+/* Second-innings target shares the score row and is highlighted yellow. */
+.target-inline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5vh;border-left:3px solid #ffd400;padding-left:2vw;color:#ffd400;text-align:center;min-width:0}
+.target-inline span{font-size:1.5vw;font-weight:900;letter-spacing:2px}
+.target-inline strong{font:900 5.2vw 'Barlow Condensed';line-height:1;color:#ffd400}
+.target-inline small{font-size:1.1vw;font-weight:900;color:#ffe66b;letter-spacing:1px}
+@media(max-width:700px){.hero-main{grid-template-columns:1.1fr .8fr .8fr}.target-inline span{font-size:3vw}.target-inline strong{font-size:8vw}.target-inline small{font-size:2vw}}
