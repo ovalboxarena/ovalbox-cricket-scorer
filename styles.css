@@ -73,3 +73,31 @@
  .display-page .versus{font-size:4vw;}
  .display-page .status-line{position:static;margin-top:2vh;font-size:2vw;}
 }
+
+/* V2: more prominent over count and explicit over progression controls */
+.score-strip #adminOvers{display:block;font-size:19px;font-weight:900;letter-spacing:.5px;color:#f4fbff;margin-top:5px}
+.over-status{min-height:22px;margin-top:14px;color:var(--lime);font-size:13px;font-weight:900;letter-spacing:1.2px;text-align:center}
+#nextOverBtn{background:var(--cyan);color:#04121b}
+#runButtons button:disabled,.extras-grid button:disabled,#wicketBtn:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.5)}
+#undoBtn:disabled{opacity:.45;cursor:not-allowed}
+
+/* V2 LED: prominent second-innings chase requirement */
+.display-page .runs-needed-panel{display:flex;align-items:center;justify-content:center;gap:1.2vw;margin:0 auto 1.5vh;padding:1vh 3vw;border:2px solid #ffd400;border-radius:12px;background:linear-gradient(90deg,#2b2600,#594900,#2b2600);color:#fff0a0;min-width:42vw}
+.display-page .runs-needed-panel span{font:900 2.2vw 'Barlow Condensed';letter-spacing:3px}
+.display-page .runs-needed-panel strong{font:900 5.2vw 'Barlow Condensed';line-height:.9;color:#ffe000;text-shadow:0 0 18px #ffd40088}
+.display-page .runs-needed-panel small{font-size:1.5vw;font-weight:900;letter-spacing:2px}
+.display-page .result-overlay{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 5vw;background:radial-gradient(ellipse at center,#123e5a 0,#061322 65%,#020812 100%);border:12px solid var(--lime)}
+.display-page .result-kicker{font-size:1.5vw;letter-spacing:6px;color:var(--cyan);font-weight:900}
+.display-page .result-heading{font:900 6vw 'Barlow Condensed';letter-spacing:5px;color:var(--lime);margin:1vh 0}
+.display-page .result-team{font:900 9vw 'Barlow Condensed';line-height:1.05;color:#fff;text-shadow:0 0 28px #00d8f477}
+.display-page .result-margin{font-size:2.2vw;font-weight:900;letter-spacing:2px;color:#d9e9f5;margin-top:2vh}
+.display-page .result-footer{position:absolute;bottom:3vh;font-size:1vw;letter-spacing:5px;color:#89a8bf}
+@media(max-width:700px){
+ .display-page .runs-needed-panel{width:94%;gap:3vw;margin:1vh auto;padding:1vh 2vw}
+ .display-page .runs-needed-panel span{font-size:4vw}
+ .display-page .runs-needed-panel strong{font-size:12vw}
+ .display-page .runs-needed-panel small{font-size:3vw}
+ .display-page .result-heading{font-size:12vw}
+ .display-page .result-team{font-size:16vw}
+ .display-page .result-margin{font-size:4vw}
+}

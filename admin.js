@@ -16,14 +16,22 @@ function render(){if(!state)return;$("setupPanel").hidden=true;$("livePanel").hi
  const t=currentTeam();$("inningsTitle").textContent=state.innings===1?"1ST INNINGS":state.innings===2?"2ND INNINGS":"MATCH COMPLETE";
  $("battingTeamLabel").textContent=t.name;$("adminScore").textContent=`${t.runs}/${t.wickets}`;$("adminOvers").textContent=`${oversText(t.balls)} / ${state.oversLimit} overs`;
  $("adminTarget").textContent=state.innings===2?state.target:"—";
- $("adminLastBalls").innerHTML=state.deliveries.slice(-12).reverse().map(d=>`<span class="ball-chip ${d.kind==="wicket"?"wicket":d.kind==="boundary"?"boundary":""}">${esc(d.label)}</span>`).join("")||"No deliveries yet";
+ $("adminLastBalls").innerHTML=(state.deliveries||[]).slice(-12).reverse().map(d=>`<span class="ball-chip ${d.kind==="wicket"?"wicket":d.kind==="boundary"?"boundary":""}">${esc(d.label)}</span>`).join("")||"No deliveries yet";
  $("allOutBtn").disabled=t.wickets>=10;$("nextInningsBtn").hidden=state.innings!==1||!state.inningsEnded;$("endInningsBtn").disabled=state.inningsEnded||state.innings===3;
  $("allOutBtn").disabled=state.inningsEnded||state.innings===3;
  $("nextInningsBtn").textContent="START 2ND INNINGS";
+ const paused=!!state.overPaused&&!state.inningsEnded;
+ $("nextOverBtn").hidden=!paused;
+ $("nextOverBtn").disabled=!paused;
+ $("runButtons").querySelectorAll("button").forEach(b=>b.disabled=paused||state.inningsEnded);
+ document.querySelectorAll("[data-extra]").forEach(b=>b.disabled=paused||state.inningsEnded);
+ $("wicketBtn").disabled=paused||state.inningsEnded;
+ $("undoBtn").disabled=!undoStack.length;
+ $("overStatus").textContent=paused?"OVER COMPLETED — START THE NEXT OVER":state.inningsEnded?"INNINGS ENDED":"";
 }
 
 function addDelivery(runs,label,legal=true,kind="run",wicket=false){
-  if(!state||state.inningsEnded)return;
+  if(!state||state.inningsEnded||state.overPaused)return;
 
   // Fix: initialise delivery history if missing
   if(!Array.isArray(state.deliveries)){
@@ -47,8 +55,13 @@ function addDelivery(runs,label,legal=true,kind="run",wicket=false){
   }
   else if(t.wickets>=10||t.balls>=state.oversLimit*6){
     state.inningsEnded=true;
+    state.overPaused=false;
     if(state.innings===2)state.status="complete";
-    toast(t.wickets>=10?"ALL OUT — innings ended":"OVERS COMPLETED — innings ended");
+    toast(t.wickets>=10?"ALL OUT — innings ended":"INNINGS OVERS COMPLETED");
+  }
+  else if(legal&&t.balls>0&&t.balls%6===0){
+    state.overPaused=true;
+    toast("OVER COMPLETED — START THE NEXT OVER");
   }
 
   save();
@@ -57,16 +70,17 @@ function addDelivery(runs,label,legal=true,kind="run",wicket=false){
 function createRunButtons(){$("runButtons").innerHTML=RUNS.map(n=>`<button class="run-btn" data-runs="${n}">${n}</button>`).join("");$("extraRunButtons").innerHTML=RUNS.map(n=>`<button class="run-btn" data-extra-runs="${n}">${n}</button>`).join("");}
 $("runButtons").addEventListener("click",e=>{const b=e.target.closest("[data-runs]");if(b)addDelivery(+b.dataset.runs,String(b.dataset.runs),true,+b.dataset.runs>=4?"boundary":"run")});
 $("extraRunButtons").addEventListener("click",e=>{const b=e.target.closest("[data-extra-runs]");if(!b||!pendingExtra)return;const n=+b.dataset.extraRuns;const label=pendingExtra==="wide"?(n?`Wd+${n}`:"Wd"):(n?`Nb+${n}`:"Nb");addDelivery(n+1,label,false,"extra");$("extraModal").hidden=true;pendingExtra=null});
-document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{if(!state||state.inningsEnded)return;pendingExtra=b.dataset.extra;$("extraTitle").textContent=pendingExtra==="wide"?"WIDE":"NO BALL";$("extraModal").hidden=false});
+document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{if(!state||state.inningsEnded||state.overPaused)return;pendingExtra=b.dataset.extra;$("extraTitle").textContent=pendingExtra==="wide"?"WIDE":"NO BALL";$("extraModal").hidden=false});
 $("cancelExtra").onclick=()=>{$("extraModal").hidden=true;pendingExtra=null};
-$("wicketBtn").onclick=()=>addDelivery(0,"W","quick-wicket", "wicket",true);
+$("wicketBtn").onclick=()=>addDelivery(0,"W",true,"wicket",true);
 $("undoBtn").onclick=async()=>{if(!undoStack.length)return toast("Nothing to undo");state=JSON.parse(undoStack.pop());await set(matchRef,state);render();toast("Last action undone")};
 $("allOutBtn").onclick=()=>{if(!state||state.inningsEnded)return;snapshot();currentTeam().wickets=10;state.inningsEnded=true;if(state.innings===2)state.status="complete";save();toast("Innings marked all out")};
 $("endInningsBtn").onclick=()=>{if(!state||state.inningsEnded)return;snapshot();state.inningsEnded=true;if(state.innings===2)state.status="complete";save();toast(state.innings===2?"Match completed":"Innings ended")};
-$("nextInningsBtn").onclick=()=>{snapshot();state.target=state.teams[state.batting].runs+1;state.batting=state.batting===1?2:1;state.innings=2;state.inningsEnded=false;state.status="live";state.deliveries=[];save()};
+$("nextOverBtn").onclick=()=>{if(!state||!state.overPaused||state.inningsEnded)return;snapshot();state.overPaused=false;save();toast("NEXT OVER STARTED")};
+$("nextInningsBtn").onclick=()=>{snapshot();state.overPaused=false;state.target=state.teams[state.batting].runs+1;state.batting=state.batting===1?2:1;state.innings=2;state.inningsEnded=false;state.status="live";state.deliveries=[];save()};
 $("resetBtn").onclick=async()=>{if(confirm("Reset this match and return to setup?")){await remove(matchRef);state=null;undoStack=[];$("livePanel").hidden=true;$("setupPanel").hidden=false;toast("Match reset")}};
 async function imageData(file){if(!file)return "";return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement("canvas"),max=240,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL("image/png"))};img.onerror=reject;img.src=url})}
-$("startMatch").onclick=async()=>{try{if(!auth.currentUser)return toast("Please sign in first");const t1=$("team1Name").value.trim()||"TEAM 1",t2=$("team2Name").value.trim()||"TEAM 2",limit=Math.max(1,Math.min(50,+$("oversLimit").value||20));const l1=await imageData($("team1Logo").files[0]),l2=await imageData($("team2Logo").files[0]);state={status:"live",innings:1,inningsEnded:false,oversLimit:limit,batting:+$("batFirst").value,teams:{1:{name:t1,logo:l1,runs:0,wickets:0,balls:0},2:{name:t2,logo:l2,runs:0,wickets:0,balls:0}},target:null,deliveries:[],updatedAt:Date.now()};undoStack=[];await save();toast("Match started")}catch(e){toast(e.message)}};
+$("startMatch").onclick=async()=>{try{if(!auth.currentUser)return toast("Please sign in first");const t1=$("team1Name").value.trim()||"TEAM 1",t2=$("team2Name").value.trim()||"TEAM 2",limit=Math.max(1,Math.min(50,+$("oversLimit").value||20));const l1=await imageData($("team1Logo").files[0]),l2=await imageData($("team2Logo").files[0]);state={status:"live",innings:1,inningsEnded:false,overPaused:false,oversLimit:limit,batting:+$("batFirst").value,teams:{1:{name:t1,logo:l1,runs:0,wickets:0,balls:0},2:{name:t2,logo:l2,runs:0,wickets:0,balls:0}},target:null,deliveries:[],updatedAt:Date.now()};undoStack=[];await save();toast("Match started")}catch(e){toast(e.message)}};
 const loginPanel=$("loginPanel"), loginForm=$("loginForm"), loginError=$("loginError"), loginButton=$("loginButton");
 loginForm.addEventListener("submit",async e=>{e.preventDefault();loginError.textContent="";loginButton.disabled=true;loginButton.textContent="SIGNING IN…";try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(err){loginError.textContent=err.code==="auth/invalid-credential"?"Email or password is incorrect. Please check and try again.":err.message}finally{loginButton.disabled=false;loginButton.textContent="SIGN IN"}});
 onAuthStateChanged(auth,user=>{if(user){$("connectionText").textContent="Connected · scorer signed in";$("connectionDot").classList.add("online");loginPanel.hidden=true}else{$("connectionText").textContent="Sign-in required";$("connectionDot").classList.remove("online");loginPanel.hidden=false;$("setupPanel").hidden=true;$("livePanel").hidden=true}});
