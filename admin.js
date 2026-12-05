@@ -21,13 +21,12 @@ function render(){if(!state)return;$("setupPanel").hidden=true;$("livePanel").hi
  $("allOutBtn").disabled=state.inningsEnded||state.innings===3;
  $("nextInningsBtn").textContent="START 2ND INNINGS";
  const paused=!!state.overPaused&&!state.inningsEnded;
- $("nextOverBtn").hidden=!paused;
+ $("overPopup").hidden=!paused;
  $("nextOverBtn").disabled=!paused;
  $("runButtons").querySelectorAll("button").forEach(b=>b.disabled=paused||state.inningsEnded);
  document.querySelectorAll("[data-extra]").forEach(b=>b.disabled=paused||state.inningsEnded);
  $("wicketBtn").disabled=paused||state.inningsEnded;
  $("undoBtn").disabled=!undoStack.length;
- $("overStatus").textContent=paused?"OVER COMPLETED — START THE NEXT OVER":state.inningsEnded?"INNINGS ENDED":"";
 }
 
 function addDelivery(runs,label,legal=true,kind="run",wicket=false){

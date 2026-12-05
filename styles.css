@@ -76,8 +76,12 @@
 
 /* V2: more prominent over count and explicit over progression controls */
 .score-strip #adminOvers{display:block;font-size:19px;font-weight:900;letter-spacing:.5px;color:#f4fbff;margin-top:5px}
-.over-status{min-height:22px;margin-top:14px;color:var(--lime);font-size:13px;font-weight:900;letter-spacing:1.2px;text-align:center}
-#nextOverBtn{background:var(--cyan);color:#04121b}
+.over-popup{display:flex;flex-direction:column;align-items:center;gap:7px;margin:0 0 14px;padding:14px 16px;border:1px solid var(--cyan);border-radius:13px;background:linear-gradient(135deg,#0c2d43,#071827);box-shadow:0 0 22px #00dafa35;text-align:center;animation:overPopupIn .2s ease-out}
+.over-popup[hidden]{display:none}
+.over-popup strong{font-size:16px;font-weight:1000;letter-spacing:1.5px;color:var(--lime)}
+.over-popup span{font-size:12px;color:#c1d5e5}
+#nextOverBtn{background:var(--cyan);color:#04121b;width:100%;max-width:280px;font-weight:1000;box-shadow:0 0 14px #00dafa45}
+@keyframes overPopupIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #runButtons button:disabled,.extras-grid button:disabled,#wicketBtn:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.5)}
 #undoBtn:disabled{opacity:.45;cursor:not-allowed}
 
