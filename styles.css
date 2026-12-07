@@ -105,3 +105,13 @@
  .display-page .result-team{font-size:16vw}
  .display-page .result-margin{font-size:4vw}
 }
+
+
+/* Match-day scoring additions: no-ball wickets and negative score adjustments */
+.negative-trigger{margin-top:12px;padding:14px 16px;background:linear-gradient(90deg,#552033,#351523);color:#ffb4bf;border:1px solid #b43b55;border-radius:9px;font-weight:1000;letter-spacing:1px;cursor:pointer}
+.wicket-toggle{padding:13px 14px;margin:0 0 14px;background:#481c2a;color:#ff9cab;border:1px solid #b43b55;border-radius:9px;font-weight:1000;letter-spacing:.6px;cursor:pointer}
+.wicket-toggle.selected{background:#b71935;color:#fff;border-color:#ff8791;box-shadow:0 0 16px #ff334855}
+.modal-label{display:block;color:#9eb4c7;font-size:11px;font-weight:900;letter-spacing:1.5px;margin:0 0 7px}
+.modal-select{width:100%;padding:13px 14px;margin-bottom:16px;border:1px solid #29465d;background:#07111f;color:#fff;border-radius:9px;font:inherit}
+.negative-run-btn{background:#482033;border-color:#a83a59;color:#fff}
+.negative-run-btn:hover{background:#70243f}

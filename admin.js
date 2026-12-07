@@ -1,7 +1,7 @@
 import {auth,db,ref,set,get,onValue,update,remove,matchRef} from "./firebase.js";
 import {onAuthStateChanged,signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 const $=id=>document.getElementById(id);
-const RUNS=[0,1,2,3,4,5,6,8,10,12]; let state=null, pendingExtra=null, undoStack=[];
+const RUNS=[0,1,2,3,4,5,6,8,10,12]; let state=null, pendingExtra=null, pendingNoBallWicket=false, undoStack=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300)}
 function oversText(b){return `${Math.floor(b/6)}.${b%6}`}
@@ -27,6 +27,8 @@ function render(){if(!state)return;$("setupPanel").hidden=true;$("livePanel").hi
  document.querySelectorAll("[data-extra]").forEach(b=>b.disabled=paused||state.inningsEnded);
  $("wicketBtn").disabled=paused||state.inningsEnded;
  $("undoBtn").disabled=!undoStack.length;
+ $("negativeRunsBtn").disabled=paused||state.inningsEnded;
+ $("negativeTeamSelect").innerHTML=Object.entries(state.teams).map(([id,team])=>`<option value="${id}">${esc(team.name)}</option>`).join("");
 }
 
 function addDelivery(runs,label,legal=true,kind="run",wicket=false){
@@ -68,9 +70,14 @@ function addDelivery(runs,label,legal=true,kind="run",wicket=false){
 
 function createRunButtons(){$("runButtons").innerHTML=RUNS.map(n=>`<button class="run-btn" data-runs="${n}">${n}</button>`).join("");$("extraRunButtons").innerHTML=RUNS.map(n=>`<button class="run-btn" data-extra-runs="${n}">${n}</button>`).join("");}
 $("runButtons").addEventListener("click",e=>{const b=e.target.closest("[data-runs]");if(b)addDelivery(+b.dataset.runs,String(b.dataset.runs),true,+b.dataset.runs>=4?"boundary":"run")});
-$("extraRunButtons").addEventListener("click",e=>{const b=e.target.closest("[data-extra-runs]");if(!b||!pendingExtra)return;const n=+b.dataset.extraRuns;const label=pendingExtra==="wide"?(n?`Wd+${n}`:"Wd"):(n?`Nb+${n}`:"Nb");addDelivery(n+1,label,false,"extra");$("extraModal").hidden=true;pendingExtra=null});
-document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{if(!state||state.inningsEnded||state.overPaused)return;pendingExtra=b.dataset.extra;$("extraTitle").textContent=pendingExtra==="wide"?"WIDE":"NO BALL";$("extraModal").hidden=false});
-$("cancelExtra").onclick=()=>{$("extraModal").hidden=true;pendingExtra=null};
+$("extraRunButtons").addEventListener("click",e=>{const b=e.target.closest("[data-extra-runs]");if(!b||!pendingExtra)return;const n=+b.dataset.extraRuns;const isNoBall=pendingExtra==="noball";const label=isNoBall?(n?`Nb+${n}`:"Nb"):(n?`Wd+${n}`:"Wd");addDelivery(n+1,isNoBall&&pendingNoBallWicket?`${label} W`:label,false,isNoBall&&pendingNoBallWicket?"wicket":"extra",isNoBall&&pendingNoBallWicket);$("extraModal").hidden=true;pendingExtra=null;pendingNoBallWicket=false;$("noBallWicketToggle").classList.remove("selected");$("noBallWicketToggle").textContent="＋ ADD WICKET"});
+document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{if(!state||state.inningsEnded||state.overPaused)return;pendingExtra=b.dataset.extra;pendingNoBallWicket=false;$("extraTitle").textContent=pendingExtra==="wide"?"WIDE":"NO BALL";$("noBallWicketToggle").hidden=pendingExtra!=="noball";$("noBallWicketToggle").classList.remove("selected");$("noBallWicketToggle").textContent="＋ ADD WICKET";$("extraModal").hidden=false});
+$("noBallWicketToggle").onclick=()=>{pendingNoBallWicket=!pendingNoBallWicket;$("noBallWicketToggle").classList.toggle("selected",pendingNoBallWicket);$("noBallWicketToggle").textContent=pendingNoBallWicket?"✓ WICKET SELECTED":"＋ ADD WICKET"};
+$("cancelExtra").onclick=()=>{$("extraModal").hidden=true;pendingExtra=null;pendingNoBallWicket=false};
+function createNegativeRunButtons(){$("negativeRunButtons").innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>`<button class="run-btn negative-run-btn" data-negative-runs="${n}">${n}</button>`).join("")}
+$("negativeRunsBtn").onclick=()=>{if(!state||state.inningsEnded||state.overPaused)return;$("negativeTeamSelect").innerHTML=Object.entries(state.teams).map(([id,team])=>`<option value="${id}">${esc(team.name)}</option>`).join("");$("negativeRunsModal").hidden=false};
+$("negativeRunButtons").addEventListener("click",e=>{const b=e.target.closest("[data-negative-runs]");if(!b||!state||state.inningsEnded||state.overPaused)return;const amount=+b.dataset.negativeRuns;const teamId=$("negativeTeamSelect").value;const team=state.teams[teamId];if(!team)return;snapshot();team.runs-=amount;state.adjustments=Array.isArray(state.adjustments)?state.adjustments:[];state.adjustments.push({teamId,teamName:team.name,runs:-amount,at:Date.now()});if(state.innings===2&&teamId===String(state.batting===1?2:1)){state.target=Math.max(1,team.runs+1)}save();$("negativeRunsModal").hidden=true;toast(`${amount} RUN${amount===1?"":"S"} DEDUCTED FROM ${team.name}`)});
+$("cancelNegativeRuns").onclick=()=>$("negativeRunsModal").hidden=true;
 $("wicketBtn").onclick=()=>addDelivery(0,"W",true,"wicket",true);
 $("undoBtn").onclick=async()=>{if(!undoStack.length)return toast("Nothing to undo");state=JSON.parse(undoStack.pop());await set(matchRef,state);render();toast("Last action undone")};
 $("allOutBtn").onclick=()=>{if(!state||state.inningsEnded)return;snapshot();currentTeam().wickets=10;state.inningsEnded=true;if(state.innings===2)state.status="complete";save();toast("Innings marked all out")};
@@ -85,3 +92,4 @@ loginForm.addEventListener("submit",async e=>{e.preventDefault();loginError.text
 onAuthStateChanged(auth,user=>{if(user){$("connectionText").textContent="Connected · scorer signed in";$("connectionDot").classList.add("online");loginPanel.hidden=true}else{$("connectionText").textContent="Sign-in required";$("connectionDot").classList.remove("online");loginPanel.hidden=false;$("setupPanel").hidden=true;$("livePanel").hidden=true}});
 onValue(matchRef,s=>{if(s.exists()){const remote=s.val();if(!state||remote.updatedAt>=state.updatedAt){state=remote;render()}}else if(!state){$("setupPanel").hidden=false}});
 createRunButtons();
+createNegativeRunButtons();
