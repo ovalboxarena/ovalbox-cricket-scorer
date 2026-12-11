@@ -40,3 +40,5 @@ Place the supplied transparent Ovalbox logo in this folder as `ovalbox-logo.png`
 ## Match-day scoring updates
 - The No Ball popup includes an optional **Add Wicket** toggle. Select it, then select completed additional runs (if any). The scorer records the no-ball penalty plus completed runs and adds one wicket; the delivery remains illegal and does not advance the over. Use this only for dismissals permitted on a no-ball, such as run out, hit the ball twice, or obstructing the field.
 - **Negative Runs** opens a panel where the scorer chooses Team 1 or Team 2 and deducts 1–10 runs. It does not add a ball or change wickets. If the first-innings team is adjusted during the second innings, the target is recalculated. All adjustments are undoable with the existing Undo button.
+
+- **BYE / LB buttons**: open the extras selector, add the selected runs to the team total as byes or leg byes, and count the delivery as a legal ball.
