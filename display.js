@@ -19,9 +19,8 @@ function render(s){if(!s)return;const t=s.teams[s.batting];
  if(chasing){
    $("displayTarget").textContent=s.target;
    const need=Math.max(0,s.target-t.runs);
-   const ballsRemaining=Math.max(0,(s.oversLimit*6)-t.balls);
    $("requiredText").textContent=need?`${need} RUNS TO WIN`:"TARGET ACHIEVED";
-   $("runsNeededMessage").textContent=need?`NEED ${need} RUNS OF ${ballsRemaining} BALL${ballsRemaining===1?"":"S"}:"TARGET ACHIEVED";
+   $("runsNeededValue").textContent=need;
  }
  const complete=s.status==="complete";$("resultOverlay").hidden=!complete;
  if(complete){const r=matchResult(s);$("resultHeading").textContent=r.heading;$("resultTeam").textContent=r.team;$("resultMargin").textContent=r.margin}
