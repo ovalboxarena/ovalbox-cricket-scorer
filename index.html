@@ -15,7 +15,7 @@
 <section class="panel setup-panel" id="setupPanel"><div class="section-head"><div><small class="eyebrow">MATCH CENTRE</small><h1>Match setup</h1></div><span class="pill">NEW MATCH</span></div>
 <div class="setup-grid">
 <label>Team 1 name<input id="team1Name" value="TEAM 1"></label><label>Team 2 name<input id="team2Name" value="TEAM 2"></label>
-<label>Team 1 logo<input id="team1Logo" type="file" accept="image/*"></label><label>Team 2 logo<input id="team2Logo" type="file" accept="image/*"></label>
+<label>Team 1 logo template<select id="team1LogoTemplate"><option value="">Choose a template or upload</option><option value="shield">Classic Shield</option><option value="round">Champions Roundel</option><option value="bolt">Lightning</option><option value="star">All-Star Badge</option><option value="crest">Premier Crest</option></select><input id="team1Logo" type="file" accept="image/*" aria-label="Upload custom Team 1 logo"></label><label>Team 2 logo template<select id="team2LogoTemplate"><option value="">Choose a template or upload</option><option value="shield">Classic Shield</option><option value="round">Champions Roundel</option><option value="bolt">Lightning</option><option value="star">All-Star Badge</option><option value="crest">Premier Crest</option></select><input id="team2Logo" type="file" accept="image/*" aria-label="Upload custom Team 2 logo"></label>
 <label>Overs per innings<input id="oversLimit" type="number" min="1" max="50" value="20"></label><label>Batting first<select id="batFirst"><option value="1">Team 1</option><option value="2">Team 2</option></select></label></div>
 <button class="primary wide" id="startMatch">START MATCH</button></section>
 <section class="panel live-panel" id="livePanel" hidden>
