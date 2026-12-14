@@ -90,20 +90,33 @@
 .display-page .runs-needed-panel span{font:900 2.2vw 'Barlow Condensed';letter-spacing:3px}
 .display-page .runs-needed-panel strong{font:900 4.5vw 'Barlow Condensed';line-height:1;color:#ffe000;text-shadow:0 0 18px #ffd40088;letter-spacing:1px;text-align:center}
 .display-page .runs-needed-panel small{font-size:1.5vw;font-weight:900;letter-spacing:2px}
-.display-page .result-overlay{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 5vw;background:radial-gradient(ellipse at center,#123e5a 0,#061322 65%,#020812 100%);border:12px solid var(--lime)}
-.display-page .result-kicker{font-size:1.5vw;letter-spacing:6px;color:var(--cyan);font-weight:900}
-.display-page .result-heading{font:900 6vw 'Barlow Condensed';letter-spacing:5px;color:var(--lime);margin:1vh 0}
-.display-page .result-team{font:900 9vw 'Barlow Condensed';line-height:1.05;color:#fff;text-shadow:0 0 28px #00d8f477}
-.display-page .result-margin{font-size:2.2vw;font-weight:900;letter-spacing:2px;color:#d9e9f5;margin-top:2vh}
-.display-page .result-footer{position:absolute;bottom:3vh;font-size:1vw;letter-spacing:5px;color:#89a8bf}
+.display-page .result-overlay{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4vh;padding:3vh 5vw 6vh;background:radial-gradient(ellipse at 50% 42%,#17466a 0,#081b30 48%,#020812 100%);border:12px solid var(--lime);overflow:hidden}
+.display-page .result-overlay:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#ffbf2426 0,transparent 34%),linear-gradient(115deg,transparent 0 47%,#00d9f412 48%,transparent 49% 100%)}
+.display-page .result-brand{position:absolute;top:2.5vh;left:0;right:0;height:9vh;display:flex;justify-content:center;align-items:center;z-index:1}
+.display-page .result-brand img{max-height:8vh;max-width:18vw;object-fit:contain}
+.display-page .result-kicker,.display-page .result-heading,.display-page .result-laurel,.display-page .result-trophy,.display-page .result-team,.display-page .result-margin,.display-page .result-footer{position:relative;z-index:1}
+.display-page .result-kicker{font-size:1.5vw;letter-spacing:7px;color:var(--cyan);font-weight:1000;margin-top:7vh}
+.display-page .result-heading{font:900 7.4vw 'Barlow Condensed';letter-spacing:5px;background:linear-gradient(180deg,#fff4a3 0%,#ffd52e 38%,#e58a00 78%,#fff0a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 0 #7a4300,0 0 28px #ffb00088;margin:.3vh 0;line-height:.95}
+.display-page .result-laurel{display:flex;justify-content:space-between;width:min(48vw,720px);height:0;color:#ffd43b;font-size:3vw;opacity:.9}
+.display-page .result-trophy{width:min(18vw,250px);height:min(18vw,220px);display:grid;place-items:center;filter:drop-shadow(0 0 22px #ffbd24aa);margin:-.5vh 0 0}
+.display-page .result-trophy svg{width:100%;height:100%;overflow:visible}
+.display-page .result-team{font:900 11vw 'Barlow Condensed';line-height:.98;color:#fff;text-shadow:0 0 24px #00d8f477,0 4px 0 #071322;max-width:90%;overflow-wrap:anywhere;margin:.4vh 0}
+.display-page .result-margin{font:900 2.8vw Inter,sans-serif;letter-spacing:2px;color:#ffd52e;text-shadow:0 0 18px #ffb00066;margin-top:1vh;text-transform:uppercase}
+.display-page .result-footer{position:absolute;bottom:2.5vh;font-size:1vw;letter-spacing:5px;color:#b9cbd9}
 @media(max-width:700px){
  .display-page .runs-needed-panel{width:94%;gap:3vw;margin:1vh auto;padding:1vh 2vw}
  .display-page .runs-needed-panel span{font-size:4vw}
  .display-page .runs-needed-panel strong{font-size:7vw}
  .display-page .runs-needed-panel small{font-size:3vw}
- .display-page .result-heading{font-size:12vw}
- .display-page .result-team{font-size:16vw}
- .display-page .result-margin{font-size:4vw}
+ .display-page .result-brand{top:1.5vh;height:7vh}
+ .display-page .result-brand img{max-width:32vw;max-height:6vh}
+ .display-page .result-kicker{font-size:3vw;letter-spacing:4px;margin-top:6vh}
+ .display-page .result-heading{font-size:14vw}
+ .display-page .result-laurel{width:65vw;font-size:6vw}
+ .display-page .result-trophy{width:34vw;height:32vw}
+ .display-page .result-team{font-size:19vw}
+ .display-page .result-margin{font-size:4.5vw;letter-spacing:1px}
+ .display-page .result-footer{font-size:2vw;letter-spacing:2px}
 }
 
 

@@ -5,5 +5,21 @@
 <section class="balls-section"><div class="subheading"><span></span><b>LAST 12 BALLS</b><span></span></div><div class="balls" id="displayBalls"></div></section>
 <section class="runs-needed-panel" id="runsNeededPanel" hidden><strong id="runsNeededMessage">NEED — RUNS OF — BALLS</strong></section>
 <footer class="teams-bar"><div class="team-side"><img id="displayLogo1" alt=""><b id="displayTeam1">TEAM 1</b></div><div class="versus">VS</div><div class="team-side right"><b id="displayTeam2">TEAM 2</b><img id="displayLogo2" alt=""></div></footer>
-<section class="result-overlay" id="resultOverlay" hidden><div class="result-kicker">FULL TIME</div><div class="result-heading" id="resultHeading">MATCH RESULT</div><div class="result-team" id="resultTeam">WINNER</div><div class="result-margin" id="resultMargin"></div><div class="result-footer">OVALBOX CRICKET SCORER</div></section>
+<section class="result-overlay" id="resultOverlay" hidden>
+<div class="result-brand"><img src="ovalbox-logo.png" alt="Ovalbox"></div>
+<div class="result-kicker">FULL TIME</div>
+<div class="result-heading" id="resultHeading">WINNERS</div>
+<div class="result-laurel" aria-hidden="true"><span>✦</span><span>✦</span></div>
+<div class="result-trophy" aria-hidden="true">
+<svg viewBox="0 0 240 220" role="img" aria-label="Victory trophy">
+<defs><linearGradient id="goldCup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5a6"/><stop offset=".28" stop-color="#ffd52e"/><stop offset=".58" stop-color="#ff9f00"/><stop offset=".82" stop-color="#ffe66b"/><stop offset="1" stop-color="#a95a00"/></linearGradient></defs>
+<path d="M53 25H187V67C187 112 159 142 120 151C81 142 53 112 53 67Z" fill="url(#goldCup)" stroke="#fff0a0" stroke-width="5"/>
+<path d="M53 43H25V65C25 99 45 116 75 119M187 43H215V65C215 99 195 116 165 119" fill="none" stroke="url(#goldCup)" stroke-width="13" stroke-linecap="round"/>
+<path d="M108 148H132V177H108Z" fill="url(#goldCup)"/><path d="M82 177H158L173 199H67Z" fill="url(#goldCup)" stroke="#fff0a0" stroke-width="3"/>
+<path d="M120 48l7 15 17 2-12 11 3 17-15-8-15 8 3-17-12-11 17-2Z" fill="#fff7c5"/>
+</svg></div>
+<div class="result-team" id="resultTeam">WINNER</div>
+<div class="result-margin" id="resultMargin"></div>
+<div class="result-footer">OVALBOX CRICKET SCORER</div>
+</section>
 <div class="status-line" id="displayStatus">WAITING FOR MATCH</div></main><script type="module" src="display.js"></script></body></html>
