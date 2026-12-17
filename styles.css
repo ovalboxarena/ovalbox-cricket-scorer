@@ -96,7 +96,7 @@
 .display-page .result-brand img{max-height:8vh;max-width:18vw;object-fit:contain}
 .display-page .result-kicker,.display-page .result-heading,.display-page .result-laurel,.display-page .result-trophy,.display-page .result-team,.display-page .result-margin,.display-page .result-footer{position:relative;z-index:1}
 .display-page .result-kicker{font-size:1.5vw;letter-spacing:7px;color:var(--cyan);font-weight:1000;margin-top:7vh}
-.display-page .result-heading{font:900 7.4vw 'Barlow Condensed';letter-spacing:5px;background:linear-gradient(180deg,#fff4a3 0%,#ffd52e 38%,#e58a00 78%,#fff0a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 0 #7a4300,0 0 28px #ffb00088;margin:.3vh 0;line-height:.95}
+.display-page .result-heading{font:900 7.4vw 'Barlow Condensed';letter-spacing:5px;color:#fff200;text-shadow:0 0 3px #fff86a,0 0 18px #f5ff00aa,0 4px 0 #777000;margin:.3vh 0;line-height:.95}
 .display-page .result-laurel{display:flex;justify-content:space-between;width:min(48vw,720px);height:0;color:#ffd43b;font-size:3vw;opacity:.9}
 .display-page .result-trophy{width:min(18vw,250px);height:min(18vw,220px);display:grid;place-items:center;filter:drop-shadow(0 0 22px #ffbd24aa);margin:-.5vh 0 0}
 .display-page .result-trophy svg{width:100%;height:100%;overflow:visible}
