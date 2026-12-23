@@ -1,9 +1,9 @@
 import {matchRef,onValue} from "./firebase.js";
 const $=id=>document.getElementById(id);
 const EVENT_VIDEOS={
- four:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/4%20RUNS.mp4",
- six:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/SIX%20RED.mp4",
- ten:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/10%20RUNS.mp4",
+ four:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/4%20RUNS.MP4",
+ six:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/SIX%20RED.MP4",
+ ten:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/10%20RUNS.MP4",
  wicket:"https://pub-7f33526867c1441581f3bd258e9c41e5.r2.dev/WICKET.mp4"
 };
 let previousDeliveryCount=null;
