@@ -205,7 +205,7 @@
 /* Team identity update: prominent corner logos and uppercase team labels. */
 .display-page .display-brand{position:relative;justify-content:center;}
 .display-page .display-brand img.team-corner-logo{
- position:absolute;top:0;width:9vw;height:10vh;max-width:none;max-height:none;
+ position:absolute;top:0;width:11vw;height:13vh;max-width:none;max-height:none;
  object-fit:contain;z-index:2;filter:drop-shadow(0 0 12px #000b);
 }
 .display-page .display-brand img.team-corner-left{left:0.4vw;}
@@ -214,7 +214,14 @@
 .display-page .team-side{gap:0;}
 .display-page .team-side b{text-transform:uppercase;}
 @media(max-width:700px){
- .display-page .display-brand img.team-corner-logo{width:15vw;height:8vh;top:.2vh;}
+ .display-page .display-brand img.team-corner-logo{width:17vw;height:11vh;top:.2vh;}
  .display-page .display-brand img.team-corner-left{left:0;}
  .display-page .display-brand img.team-corner-right{right:0;}
+}
+
+/* Logo refinement: larger corner marks while preserving the complete logo artwork. */
+.display-page .display-brand img.team-corner-logo{
+  object-fit:contain;
+  object-position:center center;
+  overflow:visible;
 }
